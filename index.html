@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Widget Fix HADFI</title>
+    <style>
+        /* 1. RESET UKURAN KHUSUS WIDGET */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: transparent;
+            overflow: hidden; /* Biar ga bisa di-scroll */
+        }
+
+        /* 2. KOTAK UTAMA (Penuhi seluruh area widget) */
+        .widget-box {
+            width: 100%;
+            height: 100%;
+            background: #121420;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* 3. AMBIENT LIGHT (Cahaya Belakang) */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(30px); /* Blurnya dikurangin dikit biar ringan */
+            opacity: 0.7;
+            z-index: 1;
+            animation: floatOrb 6s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 120px; height: 120px; background: #4f46e5; top: -20px; left: -20px; }
+        .orb-2 { width: 120px; height: 120px; background: #ec4899; bottom: -20px; right: -20px; animation-delay: -3s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, 15px) scale(1.1); }
+        }
+
+        /* 4. PARTIKEL BINTANG */
+        .particle {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            z-index: 2;
+            opacity: 0.8;
+            box-shadow: 0 0 8px #fff;
+            animation: moveUp linear infinite;
+        }
+        .p1 { width: 3px; height: 3px; left: 20%; bottom: -10px; animation-duration: 3s; }
+        .p2 { width: 4px; height: 4px; left: 50%; bottom: -10px; animation-duration: 4s; animation-delay: 1s; }
+        .p3 { width: 2px; height: 2px; left: 80%; bottom: -10px; animation-duration: 2.5s; animation-delay: 0.5s; }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(-150px); opacity: 0; }
+        }
+
+        /* 5. TEKS "HADFI" (Dibuat selalu muncul & aman untuk widget) */
+        .text-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 8px;
+        }
+
+        .letter {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: clamp(28px, 10vw, 45px); /* Ukuran otomatis menyesuaikan kotak */
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px #ec4899;
+            /* Animasi diubah jadi efek melayang (floating) aja biar mesin widget ga bingung */
+            animation: floatText 2s infinite alternate ease-in-out;
+        }
+
+        /* Bikin melayangnya gantian */
+        .letter:nth-child(1) { animation-delay: 0s; }
+        .letter:nth-child(2) { animation-delay: 0.2s; }
+        .letter:nth-child(3) { animation-delay: 0.4s; }
+        .letter:nth-child(4) { animation-delay: 0.6s; }
+        .letter:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes floatText {
+            0% { transform: translateY(5px); text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            100% { transform: translateY(-5px); text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 40px #ec4899; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="widget-box">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        
+        <div class="text-container">
+            <span class="letter">H</span>
+            <span class="letter">A</span>
+            <span class="letter">D</span>
+            <span class="letter">F</span>
+            <span class="letter">I</span>
+        </div>
+    </div>
+
+</body>
+</html>
